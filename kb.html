@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB손해보험·KB라이프 주요 상품 참고용 보험료 계산기</title>
+  <meta name="description" content="KB손해보험 실손의료비, KB 5.10.10 플러스건강, 암보험, KB라이프 정기·종신, 오!슬기로운 간편건강, 간병치매, 운전자보험 등 연령·성별별 예상 월 납입료를 간편하게 조회해 보세요." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+    body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; padding: 14px; }
+    .container { max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 18px; box-shadow: 0 6px 24px rgba(92, 75, 59, 0.1); overflow: hidden; border: 1px solid #e2e8f0; }
+    .top-notice { background: #5c4b3b; color: #fef08a; font-size: 11.5px; font-weight: 600; text-align: center; padding: 7px 12px; }
+    .header { background: linear-gradient(135deg, #ffbc00 0%, #f59e0b 100%); color: #3a2e25; padding: 26px 20px 24px; text-align: center; }
+    .header .badge { display: inline-block; background: #5c4b3b; color: #ffbc00; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+    .header h1 { font-size: 21px; font-weight: 900; margin-bottom: 7px; letter-spacing: -0.6px; line-height: 1.35; color: #271f19; }
+    .header p { font-size: 13px; color: #4a3b30; font-weight: 600; }
+    .quick-q { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .quick-tag { background: #fefce8; color: #713f12; border: 1px solid #fde047; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 14px; cursor: pointer; }
+    .content { padding: 22px 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: flex; align-items: center; font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 9px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; background: #5c4b3b; color: #ffbc00; font-size: 11px; font-weight: 800; border-radius: 50%; margin-right: 7px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .sel-btn { border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 10px; padding: 12px 11px; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer; text-align: left; transition: all 0.15s ease; }
+    .grid-2 .sel-btn { text-align: center; }
+    .sel-btn.active { border-color: #d97706; background: #fefce8; color: #78350f; font-weight: 800; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.14); }
+    .age-wrap { position: relative; }
+    .age-input { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 42px 12px 14px; font-size: 16px; font-weight: 800; color: #0f172a; outline: none; }
+    .age-input:focus { border-color: #d97706; background: #f8fafc; }
+    .age-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: #64748b; }
+    .calc-btn { width: 100%; background: #ffbc00; color: #271f19; border: 1px solid #eab308; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 900; cursor: pointer; margin-top: 4px; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.3); }
+    .calc-btn:hover { background: #f59e0b; }
+    .result-box { display: none; margin-top: 22px; background: #f8fafc; border: 1.5px solid #fde047; border-radius: 14px; padding: 18px; }
+    .res-head { text-align: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 14px; margin-bottom: 14px; }
+    .res-label { font-size: 13px; font-weight: 700; color: #475569; }
+    .res-total { font-size: 29px; font-weight: 900; color: #b45309; margin-top: 4px; letter-spacing: -0.5px; }
+    .res-list { margin-bottom: 14px; font-size: 13px; color: #334155; }
+    .res-row { display: flex; justify-content: space-between; padding: 5px 0; }
+    .guide-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; font-size: 12.5px; color: #334155; margin-bottom: 16px; line-height: 1.55; }
+    .guide-item { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #e2e8f0; }
+    .guide-item strong { color: #b45309; }
+    .compare-cta { background: linear-gradient(135deg, #271f19 0%, #5c4b3b 100%); color: #ffffff; border-radius: 13px; padding: 20px 16px; text-align: center; }
+    .compare-cta .cta-tag { display: inline-block; background: #ffbc00; color: #271f19; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
+    .compare-cta h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; line-height: 1.4; }
+    .compare-cta p { font-size: 12.5px; color: #e7e5e4; margin-bottom: 14px; line-height: 1.5; }
+    .compare-btn { display: block; width: 100%; background: #ffbc00; color: #271f19; text-decoration: none; font-weight: 900; font-size: 15px; padding: 14px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255, 188, 0, 0.3); cursor: pointer; }
+    .compare-sub { font-size: 11px; color: #d6d3d1; margin-top: 8px; }
+    .disclaimer { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 14px; line-height: 1.45; }
+    .util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .util-btn { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 8px; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; }
+    .util-btn.kakao-style { background: #fee500; border-color: #fada0a; color: #191919; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-notice">KB손해보험·KB라이프 주요 상품 참고용 보험료 계산기</div>
+    <div class="header">
+      <span class="badge">KB보험 전용 간편 견적 시뮬레이터</span>
+      <h1>KB손보·KB라이프<br />내 조건 예상 보험료는 얼마일까요?</h1>
+      <p>성별·만 나이·플랜만 선택하면 참고용 월 납입료와 핵심 설계 팁을 안내합니다.</p>
+    </div>
+
+    <div class="quick-q">
+      <button type="button" class="quick-tag" data-age="36" data-plan="KB손보 실손의료비">💡 30대 KB 실비 얼마?</button>
+      <button type="button" class="quick-tag" data-age="47" data-plan="KB 5.10.10 플러스건강">💡 5.10.10 플러스건강?</button>
+      <button type="button" class="quick-tag" data-age="54" data-plan="KB 오!슬기로운 간편건강">💡 50대 간편건강 얼마?</button>
+    </div>
+
+    <div class="content">
+      <div class="form-group">
+        <label class="form-label"><span class="step-num">1</span>성별 선택</label>
+        <div class="grid-2" id="genderBox">
+          <button type="button" class="sel-btn active" data-val="M">남성</button>
+          <button type="button" class="sel-btn" data-val="F">여성</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="userAge"><span class="step-num">2</span>만 나이 입력</label>
+        <div class="age-wrap">
+          <input type="number" id="userAge" class="age-input" value="48" min="0" max="85" />
+          <span class="age-unit">세</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><span class="step-num">3</span>직업군 (상해위험등급)</label>
+        <div class="grid-1" id="jobBox">
+          <button type="button" class="sel-btn active" data-val="1">1급 · 사무직 / 관리직 / 주부 / 학생</button>
+          <button type="button" class="sel-btn" data-val="2">2급 · 영업직 / 매장·서비스 / 경미한 현장직</button>
+          <button type="button" class="sel-btn" data-val="3">3급 · 운전직 / 배달 / 건설·중장비 기술직</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><span class="step-num">4</span>조회할 KB 주력 상품 (8종 · 복수 선택)</label>
+        <div class="grid-2" id="planBox">
+          <button type="button" class="sel-btn active" data-key="silbi" data-name="KB손보 실손의료비" data-price="13500">KB손보 실손의료비</button>
+          <button type="button" class="sel-btn" data-key="cancer" data-name="KB손보 암보험" data-price="28700">KB손보 암보험</button>
+          <button type="button" class="sel-btn" data-key="health" data-name="KB 5.10.10 플러스건강" data-price="40500">KB 5.10.10 플러스건강</button>
+          <button type="button" class="sel-btn" data-key="life" data-name="KB라이프 정기·종신" data-price="45200">KB라이프 정기·종신</button>
+          <button type="button" class="sel-btn" data-key="care" data-name="KB손보 간병·치매보험" data-price="30100">KB손보 간병·치매보험</button>
+          <button type="button" class="sel-btn" data-key="sick" data-name="KB 오!슬기로운 간편건강" data-price="43000">KB 오!슬기로운 간편건강</button>
+          <button type="button" class="sel-btn" data-key="driver" data-name="KB손보 운전자보험" data-price="11600">KB손보 운전자보험</button>
+          <button type="button" class="sel-btn" data-key="dental" data-name="KB손보 치아보험" data-price="22800">KB손보 치아보험</button>
+        </div>
+      </div>
+
+      <button type="button" class="calc-btn" id="runCalc">KB 참고 보험료 바로 조회하기</button>
+      <div class="result-box" id="resArea">
+        <div class="res-head">
+          <div class="res-label" id="resSummaryLabel">선택하신 KB 상품 참고용 예상 월 보험료</div>
+          <div class="res-total" id="resTotal">0원</div>
+        </div>
+
+        <div class="res-list" id="resItems"></div>
+        <div class="guide-box" id="resTip"></div>
+
+        <div class="compare-cta">
+          <span class="cta-tag">가입 전 필수 · 전 보험사 견적 대조</span>
+          <h3>같은 보장내용 대비 더 저렴한 보험사도 비교해 보세요</h3>
+          <p>보험사마다 연령별 손해율과 건강체 할인 조건이 달라 <strong>동일한 담보 구성이라도 월 보험료가 최대 25%까지 차이</strong>납니다. KB 외 주요 보험사 최저가 견적까지 한 번에 확인해 보세요.</p>
+          <a href="#" id="hiddenCpaBtn" class="compare-btn">내 조건 전 보험사 최저가 무료 비교 →</a>
+          <div class="compare-sub">가입 권유 없는 1분 실시간 온라인 조회</div>
+        </div>
+
+        <p class="disclaimer">※ 위 금액은 연령·성별·직업군 표준 통계를 바탕으로 산출한 단순 참고용 추정치입니다. KB손해보험 및 KB라이프 공식 상품의 실제 보험료는 가입 나이, 갱신 유형, 특약 구성, 병력 고지에 따라 달라질 수 있습니다.</p>
+
+        <div class="util-row">
+          <button type="button" class="util-btn kakao-style" id="shareUrlBtn">💬 카톡·지인에게 공유</button>
+          <button type="button" class="util-btn" id="clearBtn">🔄 조건 다시 선택</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const CPA_TARGET_URL = "https://mycafe24.com";
+
+    function getFinalCpaUrl() {
+      const qs = window.location.search;
+      if (!qs) return CPA_TARGET_URL;
+      const joiner = CPA_TARGET_URL.includes("?") ? "&" : "?";
+      return CPA_TARGET_URL + joiner + qs.replace(/^\?/, "");
+    }
+
+    document.getElementById("hiddenCpaBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      window.open(getFinalCpaUrl(), "_blank", "noopener");
+    });
+
+    function initSingle(id) {
+      const items = document.querySelectorAll(`#${id} .sel-btn`);
+      items.forEach(el => {
+        el.addEventListener("click", () => {
+          items.forEach(i => i.classList.remove("active"));
+          el.classList.add("active");
+        });
+      });
+    }
+    initSingle("genderBox");
+    initSingle("jobBox");
+
+    document.querySelectorAll("#planBox .sel-btn").forEach(el => {
+      el.addEventListener("click", () => el.classList.toggle("active"));
+    });
+
+    document.querySelectorAll(".quick-tag").forEach(tag => {
+      tag.addEventListener("click", () => {
+        document.getElementById("userAge").value = tag.dataset.age;
+        const targetPlan = tag.dataset.plan;
+        document.querySelectorAll("#planBox .sel-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.name === targetPlan);
+        });
+        document.getElementById("runCalc").click();
+      });
+    });
+
+    function buildPlanTips(keys, age) {
+      const tipsMap = {
+        silbi: "<strong>[실손의료비 설계 팁]</strong> 5세대 실손은 전 보험사 보장 구조가 동일하므로, 불필요한 의무 특약 없이 단독 실손 위주로 깔끔하게 구성하는 것이 핵심입니다.",
+        cancer: "<strong>[암보험 설계 팁]</strong> 일반암 진단비 한도와 더불어 갑상선암·기타피부암 등 유사암 보장 비율 및 표적항암약물허가치료 특약 포함 여부를 반드시 확인하세요.",
+        health: "<strong>[KB 5.10.10 플러스건강 팁]</strong> 계약 전 알릴 의무(건강고지)에서 6~10년 무사고 건강체 할인이 적용되는지 확인하면 표준체 대비 보험료를 크게 낮출 수 있습니다.",
+        life: age >= 50
+          ? "<strong>[KB라이프 정기·종신 팁]</strong> 만기 시 보장이 종료되는 정기보험과 달리, 50대 이후에는 상속·장례자금 및 평생 보장을 고려해 종신보험(무해지·저해지환급형 활용)이 더 유리한 경우가 많습니다."
+          : "<strong>[KB라이프 정기·종신 팁]</strong> 자녀 독립 전까지 집중 사망보장이 목적이라면 정기보험을, 평생 보장과 상속 재원 마련이 목적이라면 무해지환급형 종신보험을 비교해 보세요.",
+        care: "<strong>[간병·치매보험 팁]</strong> 중증 치매뿐 아니라 초기 단계인 경도치매(CDR 1점)부터 진단금이 나오는지와 간병인 사용일당 특약 한도를 함께 점검하세요.",
+        sick: "<strong>[오!슬기로운 간편건강 팁]</strong> 최근 3개월·2년·5년 이내 입원·수술 고지사항(3·2·5, 3·3·5, 3·5·5 등) 중 본인 무사고 기간에 맞는 간편심사 유형을 고르면 보험료를 절약할 수 있습니다.",
+        driver: "<strong>[운전자보험 팁]</strong> 교통사고처리지원금, 변호사선임비용, 벌금 등 핵심 3대 비용 한도를 최신 법규 기준에 맞추되 만기환급금 없는 순수보장형으로 선택하는 것이 유리합니다.",
+        dental: "<strong>[치아보험 팁]</strong> 면책기간(90일)과 감액기간(1~2년)을 확인하고, 임플란트·브릿지 등 보철치료 연간 개수 제한 조건을 타사와 함께 비교해 보세요."
+      };
+
+      let html = "";
+      keys.forEach(k => {
+        if (tipsMap[k]) {
+          html += `<div class="guide-item">📌 ${tipsMap[k]}</div>`;
+        }
+      });
+      return html;
+    }
+
+    document.getElementById("runCalc").addEventListener("click", () => {
+      const gender = document.querySelector("#genderBox .active").dataset.val;
+      const age = parseInt(document.getElementById("userAge").value, 10);
+      const job = document.querySelector("#jobBox .active").dataset.val;
+      const plans = document.querySelectorAll("#planBox .active");
+
+      if (isNaN(age) || age < 0 || age > 85) {
+        alert("만 나이를 0~85세 사이로 입력해 주세요.");
+        return;
+      }
+      if (plans.length === 0) {
+        alert("조회할 KB 상품을 1개 이상 선택해 주세요.");
+        return;
+      }
+
+      const ageRate = 0.64 + (age * 0.0155);
+      const genderRate = gender === "M" ? 1.05 : 0.96;
+      const jobRate = job === "1" ? 1.0 : (job === "2" ? 1.11 : 1.24);
+
+      let sum = 0;
+      let rows = "";
+      let selectedKeys = [];
+
+      plans.forEach(p => {
+        const title = p.dataset.name;
+        const base = parseInt(p.dataset.price, 10);
+        const calc = Math.round((base * ageRate * genderRate * jobRate) / 100) * 100;
+        sum += calc;
+        selectedKeys.push(p.dataset.key);
+        rows += `<div class="res-row"><span>• ${title}</span><strong>월 약 ${calc.toLocaleString()}원</strong></div>`;
+      });
+
+      const genderTxt = gender === "M" ? "남성" : "여성";
+      document.getElementById("resSummaryLabel").textContent = `만 ${age}세 ${genderTxt} 기준 참고용 예상 월 납입료`;
+      document.getElementById("resTotal").textContent = `월 약 ${sum.toLocaleString()}원`;
+      document.getElementById("resItems").innerHTML = rows;
+
+      const baseTip = age >= 50
+        ? "💡 <strong>50대 이상 핵심 체크:</strong> 50대 이후 가입 시에는 갱신형보다 비갱신형·무해지환급형 설계 여부에 따라 향후 총 납입액 차이가 크게 벌어집니다."
+        : "💡 <strong>가입 전 핵심 체크:</strong> 보험사마다 건강체 할인 등급과 연령별 손해율이 다르므로 최소 2~3개사 견적을 함께 대조해 보는 것이 유리합니다.";
+
+      document.getElementById("resTip").innerHTML = baseTip + buildPlanTips(selectedKeys, age);
+
+      const box = document.getElementById("resArea");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("shareUrlBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: "KB손해보험·KB라이프 주요 상품 참고용 보험료 계산기",
+        text: "내 나이·성별 조건으로 KB 예상 보험료를 간편하게 조회해 보세요.",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {}
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert("링크가 복사되었습니다. 카카오톡이나 메신저에 붙여넣기 하여 공유해 보세요!");
+        });
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("resArea").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
+
